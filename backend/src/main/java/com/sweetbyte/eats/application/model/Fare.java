@@ -7,6 +7,8 @@ import java.util.Objects;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
 
+import org.hibernate.annotations.ColumnDefault;
+
 /**
  * Itemized price of one order (R-PRC-01). Immutable value object:
  * once computed at checkout it never changes. Stored inside BillingRecord.
@@ -26,6 +28,8 @@ public class Fare {
     @Column(nullable = false, updatable = false, precision = 10, scale = 2)
     private BigDecimal smallOrderSurcharge;
 
+    // Default 0 so the column can be added to tables that already have rows (ddl-auto=update).
+    @ColumnDefault("0")
     @Column(nullable = false, updatable = false, precision = 10, scale = 2)
     private BigDecimal discount;
 

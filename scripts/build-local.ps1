@@ -18,6 +18,11 @@ Pop-Location
 
 if ($BuildOnly) { exit 0 }
 
+# Local runs use Supabase (Docker/compose use their own Postgres). Env vars beat the .properties files;
+# the password still comes from application-local.properties (gitignored).
+$env:SPRING_DATASOURCE_URL = "jdbc:postgresql://aws-0-us-east-1.pooler.supabase.com:5432/postgres?sslmode=require"
+$env:SPRING_DATASOURCE_USERNAME = "postgres.equpjznhzqkbhnnhpzbo"
+
 $jar = (Get-ChildItem "$root\backend\target\*.jar" | Where-Object { $_.Name -notlike "*.original" } | Select-Object -First 1).FullName
 $backend = Start-Process java -ArgumentList "-jar", "`"$jar`"" -PassThru -NoNewWindow
 try {
