@@ -11,7 +11,7 @@ x-demo:
 
 services:
   web:
-    image: ghcr.io/gfmor1/sweet_byte-web:b4f2d634d3aad33b6ecc65344717f81f507f90b8
+    image: ghcr.io/gfmor1/sweet_byte-web:87d582813e86d34938dbfa551517fdbf6d11f742
     depends_on:
       frontend:
         condition: service_healthy
@@ -19,7 +19,7 @@ services:
         condition: service_healthy
 
   frontend:
-    image: ghcr.io/gfmor1/sweet_byte-frontend:b4f2d634d3aad33b6ecc65344717f81f507f90b8
+    image: ghcr.io/gfmor1/sweet_byte-frontend:87d582813e86d34938dbfa551517fdbf6d11f742
     healthcheck:
       test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/3001'"]
       interval: 5s
@@ -28,7 +28,7 @@ services:
       start_period: 5s
 
   backend:
-    image: ghcr.io/gfmor1/sweet_byte-backend:b4f2d634d3aad33b6ecc65344717f81f507f90b8
+    image: ghcr.io/gfmor1/sweet_byte-backend:87d582813e86d34938dbfa551517fdbf6d11f742
     depends_on:
       db:
         condition: service_healthy
